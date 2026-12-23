@@ -31,45 +31,35 @@ The objective is to evaluate evidence-grounded narrative generation under govern
 
 ## 2. High-Level Pipeline
 
-```text
-IEEE-CIS Data
-      │
-      ▼
-Baseline Fraud Model
-      │
-      ▼
-Predictions
-      │
-      ▼
-Evidence Objects (EOs)
-      │
-      ▼
-SHAP Driver Attachment
-      │
-      ▼
- ┌──────────────────────┐
- │ Template Narratives  │
- └──────────────────────┘
-            │
+```mermaid
+flowchart TD
+    A["IEEE-CIS Data"] --> B["Baseline Fraud Model"]
+    B --> C["Predictions"]
+    C --> D["Evidence Objects (EOs)"]
+    D --> E["SHAP Driver Attachment"]
 
- ┌──────────────────────┐
- │ LLM Narratives       │
- └──────────────────────┘
-            │
-            ▼
-      Evaluation
+    E --> F["Deterministic Template Narratives"]
+    E --> G["Constrained LLM Narratives"]
+
+    F --> H["Template Evaluation"]
+    G --> I["LLM Evaluation"]
+
+    H --> J["Comparative Evaluation"]
+    I --> J
 ```
 
 ---
+
+The pipeline supports two alternative narrative-generation paths: deterministic templates and constrained LLM generation. Both draw on the same structured Evidence Objects (EOs), enriched with SHAP-based explanatory drivers, enabling comparative evaluation of narrative faithfulness, disclosure behaviour and driver coverage against the underlying evidence.
 
 ## 3. Quick Start
 
 ### Environment
 
 ```bash
-cd /workspaces/miniature-fishstick
+cd /workspaces/AM_MSc_Data_Science
 
-export IEEE_CIS_DIR=/workspaces/miniature-fishstick/data/ieee-cis
+export IEEE_CIS_DIR=/workspaces/AM_MSc_Data_Science/data/ieee-cis
 export PYTHONPATH=src
 export OPENAI_MODEL=gpt-4.1-mini
 ```
@@ -149,7 +139,7 @@ This repository supports a governance-ready fraud decisioning pipeline built on 
 - lightweight evaluation summaries
 
 
-# 7. Technical Appendix
+## 7. Technical Appendix
 
 This appendix contains implementation-focused details that support reproducibility and experimentation but are not required to understand the core thesis workflow.
 
@@ -360,9 +350,9 @@ and is intentionally excluded from version control.
 Recommended execution pattern:
 
 ```bash
-cd /workspaces/miniature-fishstick
+cd /workspaces/AM_MSc_Data_Science
 
-export IEEE_CIS_DIR=/workspaces/miniature-fishstick/data/ieee-cis
+export IEEE_CIS_DIR=/workspaces/AM_MSc_Data_Science/data/ieee-cis
 export PYTHONPATH=src
 export OPENAI_MODEL=gpt-4.1-mini
 ```
@@ -412,13 +402,19 @@ Final submission entry point: `FINAL_SUBMISSION.md`
 
 Murtagh, A. (2026)
 
-*miniature-fishstick: Governance-Ready Fraud Decisioning for Transaction Monitoring.*
+*AM_MSc_Data_Science: Governance-Ready Fraud Decisioning for Transaction Monitoring.*
 
 GitHub repository.
 
 Empirical checkpoint:
 `thesis-final-v24-h2-ablation-pilot-20260717`
 (commit `27a69ce`).
+
+Submission reference state:
+commit `cf638f9`.
+
+Available at:
+https://github.com/apmurtagh/AM_MSc_Data_Science
 
 ## Related Academic Research
 
@@ -429,9 +425,3 @@ My earlier MSc Finance research at Trinity College Dublin (2010) examined relati
 The research provides a complementary foundation in financial economics, behavioural finance and quantitative modelling, including the evaluation of simpler cultural-distance indices.
 
 Together, the two MSc research projects reflect a progression from analysing financial-market relationships to developing and evaluating machine-learning models, explainability methods and evidence-grounded decision-support narratives.
-
-Submission reference state:
-commit `cf638f9`.
-
-Available at:
-https://github.com/apmurtagh/AM_MSc_Data_Science
