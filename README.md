@@ -1,4 +1,4 @@
-# miniature-fishstick
+# AM_MSc_Data_Science
 
 MSc Data Science dissertation and reproducibility repository.
 
@@ -424,4 +424,4 @@ Submission reference state:
 commit `cf638f9`.
 
 Available at:
-https://github.com/apmurtagh/miniature-fishstick
+https://github.com/apmurtagh/AM_MSc_Data_Science
