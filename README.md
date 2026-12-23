@@ -420,6 +420,16 @@ Empirical checkpoint:
 `thesis-final-v24-h2-ablation-pilot-20260717`
 (commit `27a69ce`).
 
+## Related Academic Research
+
+**[MSc Finance | Quantitative Financial Research](https://github.com/apmurtagh/AM_MSc_Finance)**
+
+My earlier MSc Finance research at Trinity College Dublin (2010) examined relationships between geographic distance, cultural characteristics and international equity-market behaviour.
+
+The research provides a complementary foundation in financial economics, behavioural finance and quantitative modelling, including the evaluation of simpler cultural-distance indices.
+
+Together, the two MSc research projects reflect a progression from analysing financial-market relationships to developing and evaluating machine-learning models, explainability methods and evidence-grounded decision-support narratives.
+
 Submission reference state:
 commit `cf638f9`.
 
